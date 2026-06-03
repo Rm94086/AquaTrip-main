@@ -1,0 +1,144 @@
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  .nav-user-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 0.3rem 0.75rem 0.3rem 0.3rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.07);
+    color: #fff; font-size: 0.88rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .nav-user-btn:hover { background: rgba(255,255,255,0.14); border-color: #06b6d4; text-decoration: none; }
+  .nav-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, #0891b2, #06b6d4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    text-transform: uppercase;
+  }
+  .nav-avatar img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .btn-logout {
+    padding: 0.45rem 1rem; border-radius: 999px;
+    border: 1px solid rgba(255,100,100,0.4); background: rgba(255,100,100,0.08);
+    color: #ff9090; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-logout:hover { background: rgba(255,100,100,0.18); border-color: #ff6060; color: #fff; }
+
+  .btn-login {
+    padding: 0.45rem 1.2rem; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.07);
+    color: #fff; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-login:hover { background: rgba(255,255,255,0.14); border-color: #06b6d4; }
+  .btn-signup {
+    padding: 0.45rem 1.2rem; border-radius: 999px;
+    background: linear-gradient(135deg, #0891b2, #06b6d4);
+    color: #fff; font-size: 0.88rem; font-weight: 600; cursor: pointer; border: none;
+    transition: all 0.2s; box-shadow: 0 2px 16px rgba(6,182,212,0.35);
+  }
+  .btn-signup:hover { transform: translateY(-1px); box-shadow: 0 4px 24px rgba(6,182,212,0.55); }
+
+  .drawer-user {
+    display: flex; align-items: center; gap: 0.9rem;
+    padding: 1rem 1rem; border-radius: 14px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none; transition: all 0.2s; margin-bottom: 0.5rem;
+  }
+  .drawer-user:hover { background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.3); }
+  .drawer-avatar {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #0891b2, #06b6d4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 700; color: #fff; text-transform: uppercase;
+    overflow: hidden;
+  }
+  .drawer-avatar img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .drawer-user-info { flex: 1; display: flex; flex-direction: column; gap: 0.15rem; }
+  .drawer-user-info strong { color: #fff; font-size: 0.95rem; font-weight: 600; }
+  .drawer-user-info span { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+  .drawer-chevron { width: 16px; height: 16px; color: rgba(255,255,255,0.3); flex-shrink: 0; }
+</style>
+
+<header>
+<section id="bubbles" aria-hidden="true"></section>
+
+<nav aria-label="Navegação principal">
+  <a href="/" aria-label="AquaTrip — Início">
+    <img class="logo" src="/img/logo.png"/>
+  </a>
+  <ul role="list">
+    <% if (typeof usuario !== 'undefined' && usuario) { %>
+      <li>
+        <a href="/perfil" class="nav-user-btn">
+          <span class="nav-avatar">
+            <% if (usuario.foto_usuario) { %>
+              <img src="<%= usuario.foto_usuario %>" alt="">
+            <% } else { %>
+              <%= usuario.nome.charAt(0).toUpperCase() %>
+            <% } %>
+          </span>
+          <%= usuario.nome.split(' ')[0] %>
+        </a>
+      </li>
+      <li>
+        <a href="/logout"><button class="btn-logout">Sair</button></a>
+      </li>
+    <% } else { %>
+      <li><a href="/login"><button class="btn-login">Entrar</button></a></li>
+      <li><a href="/cadastro"><button class="btn-signup">Cadastrar</button></a></li>
+    <% } %>
+    <li>
+      <button id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="drawer" onclick="toggleDrawer()">
+        <hr aria-hidden="true"><hr aria-hidden="true"><hr aria-hidden="true">
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<aside id="drawer" aria-label="Menu lateral" aria-hidden="true">
+  <% if (typeof usuario !== 'undefined' && usuario) { %>
+    <a href="/perfil" class="drawer-user">
+      <span class="drawer-avatar">
+        <% if (usuario.foto_usuario) { %>
+          <img src="<%= usuario.foto_usuario %>" alt="">
+        <% } else { %>
+          <%= usuario.nome.charAt(0).toUpperCase() %>
+        <% } %>
+      </span>
+      <section class="drawer-user-info">
+        <strong><%= usuario.nome.split(' ')[0] %></strong>
+        <span>@<%= usuario.nome_usuario %></span>
+      </section>
+      <i data-lucide="chevron-right" class="drawer-chevron"></i>
+    </a>
+  <% } %>
+  <nav>
+    <a href="/"><i data-lucide="house"></i> Início</a>
+    <a href="/aquarios"><i data-lucide="fish"></i> Aquários</a>
+    <a href="/expedicoes"><i data-lucide="compass"></i> Expedições</a>
+    <a href="/contato"><i data-lucide="briefcase"></i> Faça negócio conosco</a>
+  </nav>
+  <hr>
+  <% if (typeof usuario !== 'undefined' && usuario) { %>
+    <nav>
+      <a href="/ingressos"><i data-lucide="ticket"></i> Meus Ingressos</a>
+      <a href="/viajens"><i data-lucide="ship"></i> Viagens Feitas</a>
+      <a href="/perfil"><i data-lucide="user"></i> Meu Perfil</a>
+      <% if (usuario.tipo === 2) { %>
+        <a href="/admin"><i data-lucide="settings"></i> Painel Admin</a>
+      <% } %>
+      <a href="/logout" style="color:rgba(255,130,130,0.85)"><i data-lucide="log-out"></i> Sair</a>
+    </nav>
+  <% } else { %>
+    <nav>
+      <a href="/login"><i data-lucide="log-in"></i> Entrar</a>
+      <a href="/cadastro"><i data-lucide="user-plus"></i> Criar conta</a>
+    </nav>
+  <% } %>
+</aside>
+
+<script>lucide.createIcons();</script>
+</header>

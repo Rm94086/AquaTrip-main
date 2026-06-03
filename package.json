@@ -1,0 +1,32 @@
+{
+  "name": "aquatrip",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rm94086/AquaTrip.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/Rm94086/AquaTrip/issues"
+  },
+  "homepage": "https://github.com/Rm94086/AquaTrip#readme",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-mysql-session": "^3.0.0",
+    "express-session": "^1.18.1",
+    "express-validator": "^7.2.1",
+    "multer": "^2.0.0",
+    "mysql2": "^3.11.3"
+  }
+}

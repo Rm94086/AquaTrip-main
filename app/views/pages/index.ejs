@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaTrip — Explore o Mundo Subaquático</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/index.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+
+
+<!--  NAV PRINCIPAL  -->
+<nav aria-label="Navegação principal">
+  <a href="/" aria-label="AquaTrip — Início">
+    <img class="logo" src="/img/logo.png"/>
+  </a>
+  <ul role="list">
+    <% if (typeof usuario !== 'undefined' && usuario) { %>
+      <li>
+        <a href="/perfil" class="nav-user-btn">
+          <span class="nav-avatar">
+            <% if (usuario.foto_usuario) { %>
+              <img src="<%= usuario.foto_usuario %>" alt="">
+            <% } else { %>
+              <%= usuario.nome.charAt(0).toUpperCase() %>
+            <% } %>
+          </span>
+          <%= usuario.nome.split(' ')[0] %>
+        </a>
+      </li>
+      <li><a href="/logout"><button class="btn-logout">Sair</button></a></li>
+    <% } else { %>
+      <li><a href="/login"><button class="btn-login">Entrar</button></a></li>
+      <li><a href="/cadastro"><button class="btn-signup">Cadastrar</button></a></li>
+    <% } %>
+    <li>
+      <button id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="drawer" onclick="toggleDrawer()">
+        <hr aria-hidden="true"><hr aria-hidden="true"><hr aria-hidden="true">
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<!--  DRAWER  -->
+<aside id="drawer" aria-label="Menu lateral" aria-hidden="true">
+  <% if (typeof usuario !== 'undefined' && usuario) { %>
+    <a href="/perfil" class="drawer-user">
+      <span class="drawer-avatar">
+        <% if (usuario.foto_usuario) { %>
+          <img src="<%= usuario.foto_usuario %>" alt="">
+        <% } else { %>
+          <%= usuario.nome.charAt(0).toUpperCase() %>
+        <% } %>
+      </span>
+      <section class="drawer-user-info">
+        <strong><%= usuario.nome.split(' ')[0] %></strong>
+        <span>@<%= usuario.nome_usuario %></span>
+      </section>
+      <i data-lucide="chevron-right" class="drawer-chevron"></i>
+    </a>
+  <% } %>
+  <nav>
+    <a href="/"><i data-lucide="house"></i> Início</a>
+    <a href="/aquarios"><i data-lucide="fish"></i> Aquários</a>
+    <a href="/expedicoes"><i data-lucide="compass"></i> Expedições</a>
+    <a href="/contato"><i data-lucide="briefcase"></i> Faça negócio conosco</a>
+  </nav>
+  <hr>
+  <% if (typeof usuario !== 'undefined' && usuario) { %>
+    <nav>
+      <a href="/ingressos"><i data-lucide="ticket"></i> Meus Ingressos</a>
+      <a href="/viajens"><i data-lucide="ship"></i> Viagens Feitas</a>
+      <a href="/perfil"><i data-lucide="user"></i> Meu Perfil</a>
+      <% if (usuario.tipo === 2) { %>
+        <a href="/admin"><i data-lucide="settings"></i> Painel Admin</a>
+      <% } %>
+      <a href="/logout" style="color:rgba(255,130,130,0.85)"><i data-lucide="log-out"></i> Sair</a>
+    </nav>
+  <% } else { %>
+    <nav>
+      <a href="/login"><i data-lucide="log-in"></i> Entrar</a>
+      <a href="/cadastro"><i data-lucide="user-plus"></i> Criar conta</a>
+    </nav>
+  <% } %>
+</aside>
+
+<!--  HERO  -->
+<header id="hero">
+  <h1>Mergulhe no <em>extraordinário</em></h1>
+  <p class="hero-sub">Descubra aquários, expedições marinhas e destinos oceânicos ao redor do mundo. Sustentabilidade em cada aventura.</p>
+
+  <search role="search">
+    <label for="busca" aria-label="Ícone de busca"><i data-lucide="search"></i></label>
+    <input id="busca" type="search" placeholder="Busque aquários, expedições, destinos…">
+    <button type="button" class="btn-search">Buscar</button>
+  </search>
+
+  <!-- BOTÕES DESCUBRA -->
+  <div class="discover-section">
+    <p class="discover-label">Descubra</p>
+    <div class="discover-btns">
+      <a href="/expedicoes" class="discover-btn">
+        <span class="discover-icon"><i data-lucide="ship"></i></span>
+        <span>Expedições</span>
+      </a>
+      <a href="/aquarios" class="discover-btn">
+        <span class="discover-icon"><i data-lucide="fish"></i></span>
+        <span>Aquários</span>
+      </a>
+    </div>
+  </div>
+
+  <figure class="hero-wave" aria-hidden="true">
+  </figure>
+</header>
+
+<!--  MAIN  -->
+<main>
+
+  <!--  DESTINOS  -->
+  <section aria-labelledby="titulo-destinos">
+    <article class="container">
+      <em class="section-label"> Em destaque!</em>
+      <header class="carousel-header">
+        <hgroup>
+          <h2 id="titulo-destinos">Aquários &amp; Destinos</h2>
+          <p class="section-sub">Os lugares mais impressionantes para explorar a vida marinha</p>
+        </hgroup>
+        <nav class="carousel-arrows" aria-label="Navegação do carrossel">
+          <button class="carousel-arrow" id="arrowLeft"  onclick="scrollCards(-1)" aria-label="Anterior">&#8592;</button>
+          <button class="carousel-arrow" id="arrowRight" onclick="scrollCards(1)"  aria-label="Próximo">&#8594;</button>
+        </nav>
+      </header>
+
+      <section class="carousel-wrap">
+        <ul class="cards-track" id="cardsGrid" role="list">
+
+          <li>
+            <article>
+              <section class="card-img" style="background:linear-gradient(135deg,#0c3b5c,#0a6e82,#0891b2)">
+                <img src="/img/monteray_aquarium.jpg" />
+                <section class="card-badges">
+                  <mark class="badge badge-eco">Eco Cert.</mark>
+                  <mark class="badge badge-type">Aquário</mark>
+                </section>
+              </section>
+              <section class="card-body">
+                <dl class="eco-seals">
+                  <dt>Zero Resíduos</dt><dd>Programa de eliminação de resíduos</dd>
+                  <dt>Sem Captura</dt><dd>Nenhum animal capturado</dd>
+                </dl>
+                <h3>Aquário de Monterey Bay</h3>
+                <address>California, EUA</address>
+                <footer class="card-foot">
+                  <p class="stars">★★★★★ <small>4.9 (3.2k)</small></p>
+                  <p class="card-price">A partir de R$180</p>
+                </footer>
+              </section>
+            </article>
+          </li>
+
+          <li>
+            <article>
+              <section class="card-img" style="background:linear-gradient(135deg,#0d3b2a,#0a5c45,#059669)">
+                <img src="/img/georgia_aquarium.jpg" />
+                <span class="card-overlay" aria-hidden="true"></span>
+                <section class="card-badges">
+                  <mark class="badge badge-eco">Eco Cert.</mark>
+                  <mark class="badge badge-type">Aquário</mark>
+                </section>
+              </section>
+              <section class="card-body">
+                <dl class="eco-seals">
+                  <dt>Conservação</dt><dd>Projeto de conservação marinha</dd>
+                </dl>
+                <h3>Georgia Aquarium</h3>
+                <address>Atlanta, Estados Unidos</address>
+                <footer class="card-foot">
+                  <p class="stars">★★★★★ <small>4.8 (5.1k)</small></p>
+                  <p class="card-price">A partir de R$700</p>
+                </footer>
+              </section>
+            </article>
+          </li>
+
+          <li>
+            <article>
+              <section class="card-img" style="background:linear-gradient(135deg,#1a1a4e,#2d2d8a,#4f46e5)">
+                <img src="/img/caribe.png" />
+                <span class="card-overlay" aria-hidden="true"></span>
+                <section class="card-badges">
+                  <mark class="badge badge-eco">Eco Cert.</mark>
+                  <mark class="badge badge-type">Expedição</mark>
+                </section>
+              </section>
+              <section class="card-body">
+                <dl class="eco-seals">
+                  <dt>Água Reciclada</dt><dd>Sistema de reaproveitamento</dd>
+                  <dt>Energia Solar</dt><dd>100% energia limpa</dd>
+                </dl>
+                <h3>Ilhas do Caribe</h3>
+                <address>Caribe, Américas </address>
+                <footer class="card-foot">
+                  <p class="stars">★★★★★ <small>4.9 (7.8k)</small></p>
+                  <p class="card-price">A partir de R$14.000</p>
+                </footer>
+              </section>
+            </article>
+          </li>
+
+          <li>
+            <article>
+              <section class="card-img" style="background:linear-gradient(135deg,#2a0a0a,#7c1d1d,#dc2626)">
+                <img src="/img/fernandonoronha.jpg" />
+                <span class="card-overlay" aria-hidden="true"></span>
+                <section class="card-badges">
+                  <mark class="badge badge-eco">Eco Cert.</mark>
+                  <mark class="badge badge-type">Expedição</mark>
+                </section>
+              </section>
+              <section class="card-body">
+                <dl class="eco-seals">
+                  <dt>Repovoamento</dt><dd>Programa de repovoamento marinho</dd>
+                </dl>
+                <h3>Arquipélago de Fernando de Noronha</h3>
+                <address>Pernambuco, Brasil</address>
+                <footer class="card-foot">
+                  <p class="stars">★★★★★ <small>4.9 (2.4k)</small></p>
+                  <p class="card-price">A partir de R$1.500</p>
+                </footer>
+              </section>
+            </article>
+          </li>
+
+          <li>
+            <article>
+              <section class="card-img" style="background:linear-gradient(135deg,#1a3a2a,#2d6e50,#10b981)">
+                <img src="/img/aquarium_barcelona.avif" />
+                <span class="card-overlay" aria-hidden="true"></span>
+                <section class="card-badges">
+                  <mark class="badge badge-eco">Eco Cert.</mark>
+                  <mark class="badge badge-type">Aquário</mark>
+                </section>
+              </section>
+              <section class="card-body">
+                <dl class="eco-seals">
+                  <dt>Observação</dt><dd>Observação ao Aquário</dd>
+                </dl>
+                <h3>Aquarium de Barcelona</h3>
+                <address>Barcelona</address>
+                <footer class="card-foot">
+                  <p class="stars">★★★★★ <small>4.7 (1.9k)</small></p>
+                  <p class="card-price">A partir de R$800</p>
+                </footer>
+              </section>
+            </article>
+          </li>
+
+          <li>
+            <article>
+              <section class="card-img" style="background:linear-gradient(135deg,#0a2040,#0e4070,#0369a1)">
+                <img src="/img/tubarao_georgia.avif" />
+                <span class="card-overlay" aria-hidden="true"></span>
+                <section class="card-badges">
+                  <mark class="badge badge-eco">Eco Cert.</mark>
+                  <mark class="badge badge-type">Expedição</mark>
+                </section>
+              </section>
+              <section class="card-body">
+                <dl class="eco-seals">
+                  <dt>Santuário</dt><dd>Área de proteção de baleias</dd>
+                </dl>
+                <h3>Observação de Baleias — Açores</h3>
+                <address>Açores, Portugal</address> 
+                <footer class="card-foot">
+                  <p class="stars">★★★★★ <small>4.9 (4.1k)</small></p>
+                  <p class="card-price">A partir de R$2.100</p>
+                </footer>
+              </section>
+            </article>
+          </li>
+
+        </ul>
+      </section>
+      <nav class="carousel-dots" id="carouselDots" aria-label="Posição do carrossel"></nav>
+    </article>
+  </section>
+
+  <!--  ECO  -->
+  <section class="eco" aria-labelledby="titulo-eco">
+    <article class="container">
+      <section class="container2">
+        <h2 id="titulo-ecoo">Nossos Selos Sustentáveis</h2>
+        <p class="section-subb">Cada parceiro é verificado por nossos auditores ambientais</p>
+        <section class="eco-grid">
+          <article><figure data-lucide="leaf"></figure><h3>Zero Resíduos</h3><p>Parceiros com programa completo de eliminação de resíduos sólidos</p></article>
+          <article><figure data-lucide="waves-horizontal"></figure><h3>Conservação Marinha</h3><p>Contribuição ativa para projetos de preservação de ecossistemas</p></article>
+          <article><figure data-lucide="sun"></figure><h3>Energia Renovável</h3><p>100% da operação movida por fontes de energia limpas</p></article>
+          <article><figure data-lucide="fish"></figure><h3>Fauna Protegida</h3><p>Nenhum animal capturado da natureza. Só reprodução ética</p></article>
+        </section>
+      </section>
+    </article>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <section>
+    <a class="logo" href="#" aria-label="AquaTrip"><figure aria-hidden="true"></figure>Aqua<mark>Trip</mark></a>
+    <p>Sua plataforma de aventuras aquáticas sustentáveis. Exploramos o <br> oceano com responsabilidade e paixão.</p>
+  </section>
+  <nav aria-label="Explorar"><h4>Explorar</h4><a href="/aquarios">Aquários</a><a href="/expedicoes">Expedições</a><a href="#">Mergulho</a></nav>
+  <nav aria-label="Conta"><h4>Conta</h4><a href="/login">Entrar</a><a href="/cadastro">Cadastrar</a><a href="/perfil">Meu Perfil</a></nav>
+  <nav aria-label="AquaTrip"><h4>AquaTrip</h4><a href="#">Sobre nós</a><a href="#">Sustentabilidade</a><a href="/contato">Contato</a></nav>
+</footer>
+<address>© 2026 AquaTrip. Todos os direitos reservados.</address>
+
+<script src="/js/script.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
